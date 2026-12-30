@@ -8,7 +8,7 @@ StockLens hosts this MCP server remotely. There is nothing to install or run: po
 | --- | --- |
 | Endpoint | `https://mcp.stocklens.com/mcp` |
 | Transport | Streamable HTTP |
-| Sign-in | OAuth 2.1 with PKCE, only for account tools |
+| Sign-in | OAuth with PKCE. 3 tools need no account; 8 need a free one |
 | MCP Registry | `com.stocklens/stocklens` |
 
 ## Connect
@@ -31,7 +31,7 @@ Run `/mcp` in Claude Code to sign in when you first use an account tool.
 
 ### ChatGPT
 
-Install StockLens from the [ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6a383168e69881918059edd89ef27451). ChatGPT has no config file for it. Ask for a score straight away, and sign in when you first use a portfolio or analysis tool.
+Install StockLens from the [ChatGPT plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6a383168e69881918059edd89ef27451). ChatGPT has no config file for it. Sign in when ChatGPT asks. No StockLens account yet? Signing in creates a free one.
 
 ### Cursor
 
@@ -63,11 +63,11 @@ These cover the largest companies in each market.
 | `get_market_summary` | One company's latest nightly reading: score and rating, domain breakdown, the drivers that shaped it, and its standing within its own market. |
 | `get_shortlist_summary` | The companies you name, read in one call. Companies from different markets sit side by side, never on one scale. |
 
-### Sign-in required (OAuth 2.1 with PKCE)
+### Sign-in required (OAuth with PKCE)
 
 | Tool | What it does |
 | --- | --- |
-| `initiate_analysis` | Starts a full StockLens analysis of a company. A new run may use one analysis credit. |
+| `initiate_analysis` | Starts a full StockLens analysis of a company. Each new analysis counts toward your plan's Analyses. |
 | `fetch_analysis_result` | Checks an analysis by id: its progress while it runs, then the saved report. |
 | `inspect_reading` | Explains a saved reading from the evidence it already holds: why a score reason, finding or assessment says what it does. Starts no analysis. |
 | `discover_stocks` | Screens one market by exchange, sector, industry, market-cap band and volume, sorted by StockLens scores, market cap, volume or ticker. |
